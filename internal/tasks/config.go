@@ -22,9 +22,10 @@ import (
 	"github.com/brendatamaar/yggdrasil/internal/worktrees"
 )
 
-// Registry finds an agent adapter by the name a task stores.
+// Registry provides the installed adapter definitions.
 type Registry interface {
 	Get(name string) (agents.Adapter, bool)
+	All() []agents.Adapter
 }
 
 // Worktrees creates the worktrees of a task (internal/worktrees.Ensurer).

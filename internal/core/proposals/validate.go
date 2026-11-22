@@ -161,7 +161,7 @@ func lastSegIsProtectedDir(p string) bool {
 // protected folder (.claude, .opencode, .codex, .gemini, .cursor, .husky,
 // .githooks) as any part, including a bare folder name (committing it would
 // stage everything below), or a protected file name (.mcp.json, CLAUDE.md,
-// CLAUDE.local.md, AGENTS.md, opencode.json, GEMINI.md, .gitmodules) as the
+// CLAUDE.local.md, AGENTS.md, opencode.json, opencode.jsonc, GEMINI.md, .gitmodules) as the
 // last part. ASCII case-insensitive. The list matches internal/core/guard.
 // The shell uses it for the Facts.PathsOK of every other kind.
 func IsProtectedPath(p RelPath) bool {

@@ -28,7 +28,7 @@ func touchedRepos(mode core.TaskMode, repos []core.Repo) []core.Repo {
 func (s *Service) admit(ctx context.Context, adapter agents.Adapter, mode core.TaskMode, prev *core.TaskMode, optIn bool, repos []core.Repo) (guard.Admission, error) {
 	var views []guard.TrustView
 	for _, r := range touchedRepos(mode, repos) {
-		v, err := s.trustView(ctx, adapter, r)
+		v, err := s.trustView(ctx, r)
 		if err != nil {
 			return guard.Admission{}, err
 		}
@@ -44,14 +44,7 @@ func (s *Service) admit(ctx context.Context, adapter agents.Adapter, mode core.T
 // stored trust. A scan that could not read everything gives an untrusted view
 // and clears the stored trust (ScanFailed carry-in); a changed config clears
 // it too, as the core asks.
-func (s *Service) trustView(ctx context.Context, adapter agents.Adapter, repo core.Repo) (guard.TrustView, error) {
-	var paths, names []string
-	if p, ok := adapter.(agents.RepoConfigProvider); ok {
-		paths = p.ConfigPaths()
-	}
-	if n, ok := adapter.(agents.ConfigNameProvider); ok {
-		names = n.ConfigNames()
-	}
+func (s *Service) trustView(ctx context.Context, repo core.Repo) (guard.TrustView, error) {
 	trusted, hash, err := s.c.Store.GetRepoTrust(ctx, repo.ID)
 	if err != nil {
 		return guard.TrustUntrusted, fmt.Errorf("read trust of repo %s: %w", repo.ID, err)
@@ -61,7 +54,7 @@ func (s *Service) trustView(ctx context.Context, adapter agents.Adapter, repo co
 	if storedTrust {
 		st = guard.Trusted{Repo: repo.ID, Hash: hash}
 	}
-	scan, serr := s.c.Scanner.Scan(ctx, repo.Path, paths, names)
+	scan, serr := s.scanRepoConfig(ctx, repo.Path)
 	if serr != nil {
 		if ctx.Err() != nil {
 			return guard.TrustUntrusted, ctx.Err()

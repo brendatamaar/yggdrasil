@@ -31,7 +31,7 @@ func TestCheckRelPathRefusesShortNames(t *testing.T) {
 func TestIsProtectedPathAtAnyDepth(t *testing.T) {
 	for p, want := range map[string]bool{
 		"sub/CLAUDE.md": true, "pkg/.claude/x": true, "pkg/.mcp.json": true, "a/b/c/AGENTS.md": true,
-		"a/.opencode/x/y": true, "x/GEMINI.md": true, "x/opencode.json": true,
+		"a/.opencode/x/y": true, "x/GEMINI.md": true, "x/opencode.json": true, "x/opencode.jsonc": true,
 		".codex/config.toml": true, "p/.gemini/settings.json": true, ".cursor/rules/a": true, "CLAUDE.local.md": true,
 		"deep/claude.LOCAL.md": true, ".gitmodules": true, "p/.gitmodules": true, ".husky/pre-commit": true, "q/.githooks/x": true,
 		// a bare folder name is protected too: committing it stages everything below

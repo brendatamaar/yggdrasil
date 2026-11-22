@@ -119,7 +119,7 @@ func insideAny(roots []string, canon string, fold bool) bool {
 // are proposals (invariant 2). internal/core/proposals keeps the same lists
 // (it may not import this package); a test there fails if they differ.
 var protectedNames = []string{
-	".mcp.json", "CLAUDE.md", "CLAUDE.local.md", "AGENTS.md", "opencode.json", "GEMINI.md", ".gitmodules",
+	".mcp.json", "CLAUDE.md", "CLAUDE.local.md", "AGENTS.md", "opencode.json", "opencode.jsonc", "GEMINI.md", ".gitmodules",
 }
 var protectedDirs = []string{
 	".git", ".claude", ".opencode", ".codex", ".gemini", ".cursor", ".husky", ".githooks",

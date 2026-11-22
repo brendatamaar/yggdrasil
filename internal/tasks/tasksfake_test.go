@@ -168,6 +168,14 @@ func (r *scriptRun) DenyCount() int              { return max(r.a.denyCount, len
 
 type registry map[string]agents.Adapter
 
+func (r registry) All() []agents.Adapter {
+	adapters := make([]agents.Adapter, 0, len(r))
+	for _, adapter := range r {
+		adapters = append(adapters, adapter)
+	}
+	return adapters
+}
+
 func (r registry) Get(name string) (agents.Adapter, bool) { a, ok := r[name]; return a, ok }
 
 type fakeHub struct {

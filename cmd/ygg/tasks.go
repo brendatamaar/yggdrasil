@@ -27,6 +27,14 @@ func (r adapterRegistry) Get(name string) (agents.Adapter, bool) {
 	return a, ok
 }
 
+func (r adapterRegistry) All() []agents.Adapter {
+	adapters := make([]agents.Adapter, 0, len(r))
+	for _, adapter := range r {
+		adapters = append(adapters, adapter)
+	}
+	return adapters
+}
+
 // taskLock adapts the shared main-checkout registry to tasks.MainLock and
 // tasks.LockProber. Owners are strings "<kind>:<id>" ("task:tsk_...").
 type taskLock struct{ reg *mainlock.Registry }

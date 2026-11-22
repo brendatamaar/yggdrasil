@@ -4,7 +4,7 @@ package proposals
 // (the two packages may not import each other); protected_test.go fails if
 // they differ.
 var protectedDirNames = []string{".claude", ".opencode", ".codex", ".gemini", ".cursor", ".husky", ".githooks"}
-var protectedFileNames = []string{".mcp.json", "CLAUDE.md", "CLAUDE.local.md", "AGENTS.md", "opencode.json", "GEMINI.md", ".gitmodules"}
+var protectedFileNames = []string{".mcp.json", "CLAUDE.md", "CLAUDE.local.md", "AGENTS.md", "opencode.json", "opencode.jsonc", "GEMINI.md", ".gitmodules"}
 
 func validateTarget(t Target) error {
 	switch v := t.(type) {

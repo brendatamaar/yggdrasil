@@ -5,6 +5,7 @@ import (
 	"errors"
 	"testing"
 
+	"github.com/brendatamaar/yggdrasil/internal/core"
 	"github.com/brendatamaar/yggdrasil/internal/core/guard"
 	"github.com/brendatamaar/yggdrasil/internal/db"
 )
@@ -13,7 +14,6 @@ func trustHarness(t *testing.T, files map[string]string) *harness {
 	t.Helper()
 	h := newHarness(t, []string{"shop-api"})
 	h.adapter.configs = []string{".claude"}
-	h.tune = func(c *Config) { c.Adapters = registry{"mock": h.adapter, TrustAgent: h.adapter} }
 	if files != nil {
 		h.scanner.set(h.repos[0].Path, files)
 	}
@@ -90,6 +90,50 @@ func TestTrustFlow(t *testing.T) {
 	}
 	if !trusted || !revoked || !stale {
 		t.Fatalf("audit trusted=%v revoked=%v stale=%v", trusted, revoked, stale)
+	}
+}
+
+func TestRepoTrustCoversEveryRegisteredAdapter(t *testing.T) {
+	h := newHarness(t, []string{"shop-api"})
+	h.adapter.configs = []string{".claude"}
+	other := &scriptAdapter{caps: h.adapter.caps, configs: []string{"opencode.jsonc"}}
+	h.tune = func(c *Config) {
+		c.Adapters = registry{"mock": h.adapter, "opencode": other}
+	}
+	repo := h.repos[0]
+	h.scanner.set(repo.Path, map[string]string{
+		".claude/settings.json": "{}",
+		"opencode.jsonc":        "{}",
+	})
+	h.start()
+
+	ctx := context.Background()
+	st, err := h.svc.TrustStatus(ctx, repo.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	untrusted, ok := st.(guard.Untrusted)
+	if !ok || len(untrusted.Found.Files) != 2 {
+		t.Fatalf("trust status = %#v, want both config files", st)
+	}
+	st, err = h.svc.Trust(ctx, repo.ID, untrusted.Found.Hash)
+	if err != nil || !isTrusted(st) {
+		t.Fatalf("approval = %#v, error = %v", st, err)
+	}
+	for _, adapter := range []*scriptAdapter{h.adapter, other} {
+		admission, err := h.svc.admit(ctx, adapter, core.ModeCode, nil, false, h.repos)
+		if err != nil || !admission.Admitted {
+			t.Fatalf("admission = %#v, error = %v", admission, err)
+		}
+	}
+
+	h.scanner.set(repo.Path, map[string]string{
+		".claude/settings.json": "{}",
+		"opencode.jsonc":        "{\n}",
+	})
+	admission, err := h.svc.admit(ctx, h.adapter, core.ModeCode, nil, false, h.repos)
+	if err != nil || admission.Refusal != guard.ReasonRepoUntrusted {
+		t.Fatalf("admission after config change = %#v, error = %v", admission, err)
 	}
 }
 

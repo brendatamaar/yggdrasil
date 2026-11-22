@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"slices"
 	"time"
 
 	"github.com/brendatamaar/yggdrasil/internal/agents"
@@ -13,9 +14,21 @@ import (
 	"github.com/brendatamaar/yggdrasil/internal/db"
 )
 
-// TrustAgent is the adapter whose config paths the trust endpoints scan with:
-// the agent that reads its config from the repo.
-const TrustAgent = "claude-code"
+// scanRepoConfig uses the same configuration scope for approval and admission.
+func (s *Service) scanRepoConfig(ctx context.Context, dir string) (guard.Scan, error) {
+	var paths, names []string
+	for _, adapter := range s.c.Adapters.All() {
+		if p, ok := adapter.(agents.RepoConfigProvider); ok {
+			paths = append(paths, p.ConfigPaths()...)
+		}
+		if n, ok := adapter.(agents.ConfigNameProvider); ok {
+			names = append(names, n.ConfigNames()...)
+		}
+	}
+	slices.Sort(paths)
+	slices.Sort(names)
+	return s.c.Scanner.Scan(ctx, dir, slices.Compact(paths), slices.Compact(names))
+}
 
 // TrustStatus scans a repo's agent config and returns its trust state (SF-09).
 // A repo that cannot be scanned completely is Untrusted. A repo that does not
@@ -52,15 +65,6 @@ func (s *Service) trustStep(ctx context.Context, repoID core.RepoID, user func(t
 	if err != nil {
 		return nil, fmt.Errorf("read trust of repo %s: %w", repoID, err)
 	}
-	var paths, names []string
-	if a, ok := s.c.Adapters.Get(TrustAgent); ok {
-		if p, ok := a.(agents.RepoConfigProvider); ok {
-			paths = p.ConfigPaths()
-		}
-		if n, ok := a.(agents.ConfigNameProvider); ok {
-			names = n.ConfigNames()
-		}
-	}
 	now := s.c.Now().UTC()
 	var st guard.Trust = guard.Unknown{Repo: repoID}
 	if trusted && len(hash) == 64 {
@@ -68,7 +72,7 @@ func (s *Service) trustStep(ctx context.Context, repoID core.RepoID, user func(t
 	}
 	var scanCmds, userCmds []guard.Command
 	readOnly := user == nil // reading the status never writes
-	scan, serr := s.c.Scanner.Scan(ctx, repo.Path, paths, names)
+	scan, serr := s.scanRepoConfig(ctx, repo.Path)
 	if serr != nil {
 		if ctx.Err() != nil {
 			return nil, ctx.Err()

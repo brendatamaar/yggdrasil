@@ -92,7 +92,7 @@ MCP `pull` is a direct tool, not a proposal (decision 2026-10-25): fast-forward 
 
 ## Known gaps before write modes are on by default
 
-Tracked in docs/phases/phase-3.md: the per-agent trust scan for a second real adapter, OpenCode's enforcement level (needs its own spike; until then it is "limited" and restricted to worktree-only Code mode), process-level isolation of allowlisted commands (not planned for v1).
+Repo trust uses a single scan of all registered adapters’ config for approval and task admission. [P3](phases/P3.md) tracks OpenCode’s enforcement and real-CLI verification. Process-level isolation of allowlisted commands remains outside the v1 scope.
 
 ## Reporting
 

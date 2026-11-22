@@ -282,7 +282,7 @@ func buildAgentFile(v agentFileArgs) (Action, error) {
 		return nil, err
 	}
 	if !IsProtectedPath(RelPath(v.Path)) || lastSegIsProtectedDir(v.Path) {
-		return nil, invalid("path %q is not an agent configuration file (.claude/**, .mcp.json, CLAUDE.md, AGENTS.md, opencode.json, .opencode/**, GEMINI.md)", v.Path)
+		return nil, invalid("path %q is not an agent configuration file (.claude/**, .mcp.json, CLAUDE.md, AGENTS.md, opencode.json, opencode.jsonc, .opencode/**, GEMINI.md)", v.Path)
 	}
 	if len(v.Content) > MaxContentSize {
 		return nil, invalid("the file content is over %d KiB", MaxContentSize>>10)
