@@ -2,8 +2,17 @@
 
 > Status: Phased workflow · Goal: release **v1.0.0** with the full scope in [docs/PRD.md](PRD.md).
 > Approach: clean rewrite in Go (backend) + React/TypeScript (frontend) embedded into one `CGO_ENABLED=0` binary (`ygg`).
-> Conventions & safety invariants: [AGENTS.md](../AGENTS.md) · [docs/AGENTS.md](AGENTS.md) · [DECISIONS.md](../DECISIONS.md).
+> Conventions & safety invariants: [AGENTS.md](../AGENTS.md) · [docs/AGENTS.md](AGENTS.md) · [docs/DECISIONS.md](DECISIONS.md).
 > Pure decisions go in `internal/core/<domain>`, effects in the owning shell package (`docs/AGENTS.md` §5.11).
+
+## Arsitektur ringkas
+
+- **Delivery:** Satu biner pure-Go (`ygg`, `CGO_ENABLED=0`) yang menanamkan frontend React/TypeScript (`web/embed.go`).
+- **Data flow:** `Project → Repo → Worktree → Task → Change set` (opsional `ParentTaskID` satu level untuk sub-tasks).
+- **Backend (`cmd/ygg`, `internal/`):** Functional Core murni di `internal/core/<domain>` (ditegakkan `internal/archtest`) + imperative shells (`repos`, `builds`, `devservers`, `tasks`, `proposals`, `actions`, `mcp`, `api`).
+- **Isolasi sistem:** Seluruh kode OS/spawn/PTY berada di `internal/platform` (Windows Job Objects + thin ConPTY), clean env & guards di `internal/safety`.
+- **Storage & kontrak:** SQLite pure-Go (`modernc.org/sqlite`), migrasi `goose`, query `sqlc`, transaksi atomik + audit log (`db.Store.Commit` + `audit.Prepare`), WebSocket `coder/websocket`, MCP Go SDK.
+- **Frontend (`web/`):** React, TypeScript strict, Vite, TanStack Query & Router, Zustand, Tailwind/Radix, tipe dibangkitkan dari Go via `tygo` (`web/src/api/gen/`).
 
 ## Status Fase
 
@@ -12,7 +21,7 @@
 | `P0` | Spikes & project setup (`v0.1.0`) | `done` | — | — | [Ringkasan](#p0--spikes-and-project-setup--v010) · [log](phases/phase-0.md) |
 | `P1` | Foundations (`v0.2.0`) | `done` | `P0` | — | [Ringkasan](#p1--foundations--v020) · [log](phases/phase-1.md) |
 | `P2` | Workspace parity (`v0.3.0`) | `done` | `P1` | — | [Ringkasan](#p2--workspace-parity--v030) · [log](phases/phase-2.md) |
-| `P3` | Agents & safety (`v0.4.0`) | `sebagian` | `P1`, `P2` | `P7`, `P9`, `P10` | [docs/phases/P3.md](phases/P3.md) · [log](phases/phase-3.md) |
+| `P3` | Agents & safety (`v0.4.0`) | `in-progress` | `P1`, `P2` | `P7`, `P9`, `P10` | [docs/phases/P3.md](phases/P3.md) · [log](phases/phase-3.md) |
 | `P4` | Complete the core loop (`v0.5.0`) | `done` | `P2`, `P3` | — | [Ringkasan](#p4--complete-the-core-loop--v050) · [log](phases/phase-4.md) |
 | `P5` | Dev servers, terminal, env & toolchains (`v0.6.0`) | `done` | `P2`, `P4` | — | [Ringkasan](#p5--dev-servers-terminal-worktree-env-and-toolchains--v060) · [log](phases/phase-5.md) |
 | `P6` | Workspace → agent actions, notices & new repos (`v0.7.0`) | `done` | `P2`, `P3`, `P4` | — | [Ringkasan](#p6--workspace--agent-actions-notifications-new-repos--v070) · [log](phases/phase-6.md) |
@@ -54,11 +63,11 @@
 
 ---
 
-## Fase Tersisa (`sebagian` / `todo`)
+## Fase Tersisa (`in-progress` / `todo`)
 
-Detail lengkap tiap fase (Tasks, DoD berupa perintah, Out of scope) dipisah ke `docs/phases/Pn.md`:
+Detail lengkap tiap fase (Tasks, DoD berupa perintah, Out of scope, Handoff notes) dipisah ke `docs/phases/Pn.md`:
 
-- **P3 (`sebagian`) — Agents & safety (sisa: OpenCode reference adapter):** Inti Phase 3 telah rilis di tag `v0.4.0` (`be76e60`); tersisa implementasi & verifikasi `internal/agents/opencode` (`AG-03`, `D6`). Lihat [docs/phases/P3.md](phases/P3.md).
+- **P3 (`in-progress`) — Agents & safety (sisa: OpenCode reference adapter):** Inti Phase 3 telah rilis di tag `v0.4.0` (`be76e60`); tersisa implementasi & verifikasi `internal/agents/opencode` (`AG-03`, `D6`). Lihat [docs/phases/P3.md](phases/P3.md).
 - **P7 (`todo`) — Agent power features (`v0.8.0`):** Plan mode, checkpoints/rewind, budgets, overlap warnings, dan sub-tasks satu tingkat (`AG-16`–`AG-19`, `AG-23`–`AG-26`). Lihat [docs/phases/P7.md](phases/P7.md).
 - **P8 (`todo`) — Community adapters (`v0.9.0`):** Codex CLI, Gemini CLI, Claude Code alt backends, `ygg doctor` adapter checks, dan panduan kontributor (`AG-03`–`AG-05`). Lihat [docs/phases/P8.md](phases/P8.md).
 - **P9 (`todo`) — Automation & cross-repo intelligence (`v0.10.0`):** Scheduled tasks, release notes, `XR-02` API contracts (`oasdiff` + evaluasi `gotreesitter`), `DB-02` read-only DB, dan `NR-05` publish GitLab. Lihat [docs/phases/P9.md](phases/P9.md).
