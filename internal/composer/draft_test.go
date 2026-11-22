@@ -3,8 +3,10 @@ package composer
 import (
 	"context"
 	"errors"
+	"maps"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -237,6 +239,8 @@ func (a *recAdapter) Start(ctx context.Context, o agents.StartOptions) (agents.R
 type reg map[string]agents.Adapter
 
 func (r reg) Get(n string) (agents.Adapter, bool) { a, ok := r[n]; return a, ok }
+
+func (r reg) All() []agents.Adapter { return slices.Collect(maps.Values(r)) }
 
 type nopHub struct{}
 
