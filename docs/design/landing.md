@@ -1,4 +1,4 @@
-# Landing — Model Functional Effect design
+# Landing design
 Profile: service
 
 Covers RV-05 (local `--no-ff` merge of the agent's branch into the main checkout, aborted on conflict, never pushed) and RV-06 (remove a worktree after confirmation, with Windows file-lock handling), plus the lock part of PL-03. Line endings (PL-03) need no design: they are a pure parser in `internal/git` (see `changesets.md`/GIT1) with boundary tests.

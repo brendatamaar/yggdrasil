@@ -1,4 +1,4 @@
-# Phase 6 notifications — Model Functional Effect design
+# Phase 6 notifications design
 Profile: service
 
 UI-06, D11; `internal/core/notify` / `internal/notify`, existing task and verification

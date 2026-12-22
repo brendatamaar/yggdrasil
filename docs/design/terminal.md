@@ -1,4 +1,4 @@
-# Terminal — Model Functional Effect design
+# Terminal design
 Profile: service
 
 Covers: DV-04 (web terminal dock, single-use socket token), DV-05 (tracked folders only, clean env), decision 4 in `docs/phases/phase-5.md` (human use only, not reachable from MCP or agents, open/close audited, token 30 s TTL, in memory).

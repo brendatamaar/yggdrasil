@@ -1,4 +1,4 @@
-# Verify — Model Functional Effect design
+# Verify design
 Profile: service
 
 Covers VF-01 (verify each changed repo when a turn ends), VF-02 (pass/fail per repo on the card and in Review), VF-03 (send the failure to the agent), WE-05 (toolchain bootstrap before the first verification), BL-08 (per-repo verify chain, full-tests opt-in) and BL-09 (builds in a worktree). Decisions 2, 5 and 6 of `docs/phases/phase-4.md` apply: automatic bootstrap in the task's own worktree, runs go through the builds queue, verification follows every turn that ended in review with a change.

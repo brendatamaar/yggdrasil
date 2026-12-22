@@ -98,7 +98,7 @@ Then continue from the first unfinished step in .claude/CLAUDE.md. Don't redo me
 ## 5. Close a phase (if it didn't stop on its own, or you want a re-check)
 
 ```
-Close Phase <N>. Re-run task generate, lint, typecheck, test and test:web on main. Run safety-reviewer (on the main model) and functional-effect:fe-reviewer on `git diff <PHASE_START_COMMIT>..main`, plus /functional-effect:review on the packages the phase touched. Check every docs/PLAN.md exit criterion for Phase <N> with evidence. Give me the phase-close report from .claude/CLAUDE.md step 7 and the proposed tag. Don't tag or push.
+Close Phase <N>. Re-run task generate, lint, typecheck, test and test:web on main. Run safety-reviewer (on the main model) on `git diff <PHASE_START_COMMIT>..main`, plus /functional-effect:review on the packages the phase touched. Check every docs/PLAN.md exit criterion for Phase <N> with evidence. Give me the phase-close report from .claude/CLAUDE.md step 7 and the proposed tag. Don't tag or push.
 ```
 
 Tag yourself after checking the manual list:

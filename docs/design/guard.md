@@ -1,4 +1,4 @@
-# Guard — Model Functional Effect design
+# Guard design
 Profile: service
 
 Covers:

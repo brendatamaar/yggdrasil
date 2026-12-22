@@ -1,4 +1,4 @@
-# Repo status — Model Functional Effect design
+# Repo status design
 
 Covers:
 

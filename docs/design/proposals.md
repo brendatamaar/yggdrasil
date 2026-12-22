@@ -1,4 +1,4 @@
-# Proposals — Model Functional Effect design
+# Proposals design
 Profile: service
 
 Covers:

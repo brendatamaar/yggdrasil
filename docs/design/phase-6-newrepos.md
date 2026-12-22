@@ -1,4 +1,4 @@
-# Phase 6 new repo and publish — Model Functional Effect design
+# Phase 6 new repo and publish design
 Profile: distributed
 
 NR-01–04; AG-08, SF-02/04/05/06/09. Core: `internal/core/newrepos`.

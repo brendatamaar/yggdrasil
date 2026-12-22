@@ -1,4 +1,4 @@
-# Phase 6 Standup — Model Functional Effect design
+# Phase 6 Standup design
 Profile: service
 
 AU-02/UI-03. `internal/core/standup` formats deterministic facts;

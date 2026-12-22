@@ -1,4 +1,4 @@
-# Repo tracking — Model Functional Effect design
+# Repo tracking design
 
 Covers WS-01: opt-in tracking of project folders through a folder browser, with preview and rescan. "Stop tracking" never touches files on disk. It also replaces the inline find-or-create logic in `ygg seed`.
 

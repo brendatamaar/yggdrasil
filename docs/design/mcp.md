@@ -1,4 +1,4 @@
-# MCP server — Model Functional Effect design
+# MCP server design
 Profile: service
 
 Covers MCP-01 to MCP-06 and SF-02 (only tracked repos are visible), invariants 2, 4, 6, 7, 8, 11.

@@ -1,4 +1,4 @@
-# Builds — Model Functional Effect design
+# Builds design
 
 Covers BL-03 (ordered steps, stop at first failure, one build at a time), BL-04 (Maven dependency ordering), BL-05 (presets), BL-06 (live logs, history), BL-07 (artifacts) and BL-09 (builds in a worktree). Toolchain detection (BL-10) and module commands (BL-01, BL-02, BL-11, BL-15) produce the `StepSpec`s this design runs, but are designed separately: they are stateless file readers.
 

@@ -1,4 +1,4 @@
-# Dev servers — Model Functional Effect design
+# Dev servers design
 Profile: service
 
 Covers: DV-01 (dev servers per repo or worktree), DV-02 (port detection), DV-03 (live logs, cleanup, orphans), DV-05 (tracked folders only, clean env, killed with Yggdrasil), and the use of WE-02 port blocks (decision 2 in `docs/phases/phase-5.md`).

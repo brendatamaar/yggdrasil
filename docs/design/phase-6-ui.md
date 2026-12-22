@@ -1,4 +1,4 @@
-# Phase 6 UI workflows — Model Functional Effect design
+# Phase 6 UI workflows design
 Profile: service
 
 AC-06/UI-07 and the interactive surfaces for GH-05/06, AC-01–05, WS-09,

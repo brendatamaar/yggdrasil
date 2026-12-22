@@ -1,4 +1,4 @@
-# Phase 6 host context — Model Functional Effect design
+# Phase 6 host context design
 Profile: service
 
 GH-05, GH-06; supports AC-01/02/05 and NR-04. Extends `internal/core/hosts`

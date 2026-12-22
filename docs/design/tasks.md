@@ -1,4 +1,4 @@
-# Tasks — Model Functional Effect design
+# Tasks design
 Profile: service
 
 Covers:

@@ -1,4 +1,4 @@
-# Phase 6 noise proposals — Model Functional Effect design
+# Phase 6 noise proposals design
 Profile: service
 
 WS-09. Analysis belongs to `internal/core/repos`, collection to `internal/repos`,

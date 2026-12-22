@@ -1,4 +1,4 @@
-# Phase 6 workspace actions — Model Functional Effect design
+# Phase 6 workspace actions design
 Profile: distributed
 
 AC-01–06; GH-05/06; supports WS-09 and AU-02. The catalogue is pure in

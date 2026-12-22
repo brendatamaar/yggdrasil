@@ -1,4 +1,4 @@
-# Code search — Model Functional Effect design
+# Code search design
 
 Covers XR-01: `git grep` across tracked repos, with links that open VS Code, Cursor or IntelliJ.
 

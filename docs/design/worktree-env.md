@@ -1,4 +1,4 @@
-# Worktree environment — Model Functional Effect design
+# Worktree environment design
 Profile: service
 
 Covers: WE-01 (bootstrap profile: files copied into new worktrees), WE-02 (port blocks), WE-03 (optional docker compose per worktree), and decisions 1–3 in `docs/phases/phase-5.md`. WE-04 (short paths) is done by the `Ensurer` extraction (T3); WE-05 (toolchain bootstrap) is `internal/verify` and needs no new design.

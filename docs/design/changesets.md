@@ -1,4 +1,4 @@
-# Change sets and review notes — Model Functional Effect design
+# Change sets and review notes design
 Profile: service
 
 Covers RV-03 (proposals of one multi-repo task grouped; confirm all or per repo; linked MRs), RV-04 (merge order, dependency warnings) and RV-01 (inline review notes sent back to the agent). Local merge and worktree removal are in `docs/design/landing.md`; verification is in `docs/design/verify.md`.

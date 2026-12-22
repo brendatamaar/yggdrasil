@@ -1,4 +1,4 @@
-# Git hosts — Model Functional Effect design
+# Git hosts design
 
 Covers:
 

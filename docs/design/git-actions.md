@@ -1,4 +1,4 @@
-# Git actions — Model Functional Effect design
+# Git actions design
 
 Covers:
 
