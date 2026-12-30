@@ -72,14 +72,12 @@ tasks:
       - golangci-lint fmt --no-config --enable gofmt --diff
 
   check:
-    desc: Check formatting, lint, build and fast unit tests while iterating
+    desc: Check Go formatting, Go lint, frontend types and core Go tests while iterating
     cmds:
       - task: format:check
       - task: typecheck
-      - task: lint
+      - task: lint:go
       - CGO_ENABLED=0 go test ./internal/core/...
-      - task: test:web
-      - task: build
 
   validate:
     desc: Run full local validation before handoff
@@ -121,9 +119,14 @@ tasks:
   lint:
     desc: golangci-lint and ESLint
     cmds:
-      - golangci-lint run
+      - task: lint:go
       - task: web
         vars: { SCRIPT: lint }
+
+  lint:go:
+    internal: true
+    cmds:
+      - golangci-lint run
 
   typecheck:
     desc: Type check the frontend

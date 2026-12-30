@@ -46,8 +46,8 @@ Yggdrasil is a local server with a browser UI that combines a multi-repo workspa
 | Dev mode (Go server + Vite dev server with proxy) | `task dev` |
 | Check prerequisites | `ygg doctor` |
 | Generate code (sqlc, tygo) | `task generate` |
-| Quick iteration check (format, typecheck, lint, fast unit tests, build) | `task check` |
-| Full local validation (also regenerates code and runs all Go tests) | `task validate` |
+| Quick iteration check (Go format and lint, frontend typecheck, core Go tests) | `task check` |
+| Full local validation (code generation, lint and typecheck, frontend tests, build, full Go suite) | `task validate` |
 | Go tests | `task test` (runs `go test ./...` with `CGO_ENABLED=0`) |
 | Go tests with the race detector | `task test:race` (needs cgo + gcc; tests only, never shipped builds) |
 | Frontend tests | `task test:web` |
