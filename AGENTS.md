@@ -19,11 +19,5 @@ Yggdrasil (`ygg`) adalah local control plane multi-repo: Go (`CGO_ENABLED=0`, SQ
 - **Nama & privasi:** biner selalu `ygg` (bukan `yggdrasil`); hanya gunakan data fiktif (`acme-shop`).
 
 ## Perintah Verifikasi (DoD Dasar)
-```sh
-task generate      # sqlc + tygo
-task lint          # golangci-lint + ESLint
-task typecheck     # TypeScript strict
-task test          # CGO_ENABLED=0 go test ./...
-task test:web      # Vitest
-```
-Jalankan juga perintah DoD spesifik di `docs/phases/Pn.md` (dan `task test:e2e` / `task license` / `task build` bila relevan).
+
+Gunakan `task check` saat iterasi dan jalankan `task validate` sekali sebelum handover atau merge. Commit hasil `task generate` bila berubah. Jalankan juga perintah DoD spesifik di `docs/phases/Pn.md` yang relevan. CI PR menjalankan suite berat seperti race, spike, Windows smoke, dan Playwright.

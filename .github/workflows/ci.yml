@@ -50,6 +50,25 @@ jobs:
           version: ${{ env.GOLANGCI_LINT_VERSION }}
           install-only: true
 
+      - name: Check formatting
+        run: task format:check
+      - name: Generate
+        run: task generate
+      - name: Generated files are up to date
+        shell: bash
+        run: |
+          git diff --exit-code
+          test -z "$(git status --porcelain)" || { git status --porcelain; echo "task generate left changes: run it and commit the result"; exit 1; }
+
+      - name: Typecheck
+        run: task typecheck
+      - name: Lint
+        run: task lint
+      - name: Frontend tests
+        run: task test:web
+      - name: Build
+        run: task build
+
       # Toolchains used by toolchain-module tests (docs/AGENTS.md section 8).
       - uses: actions/setup-java@v5
         with:
@@ -66,31 +85,19 @@ jobs:
       - name: Install Poetry
         run: pipx install poetry
 
-      - name: Generate
-        run: task generate
-      - name: Generated files are up to date
-        shell: bash
-        run: |
-          git diff --exit-code
-          test -z "$(git status --porcelain)" || { git status --porcelain; echo "task generate left changes: run it and commit the result"; exit 1; }
-
-      - name: Lint
-        run: task lint
-      - name: Typecheck
-        run: task typecheck
       - name: Go tests (CGO_ENABLED=0)
         env:
           # The path contract's 8.3 and link clauses must run on the required job, not skip.
           YGG_REQUIRE_PATH_FIXTURES: "1"
         run: task test
-      - name: Go tests with race detector (cgo, tests only)
-        run: task test:race
-      - name: Frontend tests
-        run: task test:web
-      - name: Build
-        run: task build
       - name: Spike tests
         run: task spikes:test
+      - name: Go tests with race detector (cgo, tests only)
+        run: task test:race
+      - name: Install Playwright Chromium
+        run: pnpm -C web exec playwright install chromium
+      - name: Playwright tests (built binary)
+        run: node scripts/e2e.mjs
 
   # The built binary on Windows: demo task, loopback, static files and the kill
   # test with a fake Claude Code (scripts/smoke.ps1). Never the real agent.
@@ -159,13 +166,14 @@ jobs:
           version: ${{ env.GOLANGCI_LINT_VERSION }}
           install-only: true
 
+      - run: task format:check
       - run: task generate
-      - run: task lint
       - run: task typecheck
-      - run: task test
-      - run: task test:race
+      - run: task lint
       - run: task test:web
       - run: task build
+      - run: task test
+      - run: task test:race
 
   # Dependency licenses must match docs/AGENTS.md section 2.
   licenses:

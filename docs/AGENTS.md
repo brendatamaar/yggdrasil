@@ -46,6 +46,8 @@ Yggdrasil is a local server with a browser UI that combines a multi-repo workspa
 | Dev mode (Go server + Vite dev server with proxy) | `task dev` |
 | Check prerequisites | `ygg doctor` |
 | Generate code (sqlc, tygo) | `task generate` |
+| Quick iteration check (format, typecheck, lint, fast unit tests, build) | `task check` |
+| Full local validation (also regenerates code and runs all Go tests) | `task validate` |
 | Go tests | `task test` (runs `go test ./...` with `CGO_ENABLED=0`) |
 | Go tests with the race detector | `task test:race` (needs cgo + gcc; tests only, never shipped builds) |
 | Frontend tests | `task test:web` |
@@ -59,7 +61,7 @@ Yggdrasil is a local server with a browser UI that combines a multi-repo workspa
 | Phase 0 spike tests (each spike is its own module) | `task spikes:test` |
 | Validate the GoReleaser config (no publishing) | `task release:check` |
 
-Before finishing any change: run `task generate`, `task lint`, `task typecheck`, `task test` and `task test:web`. Do not mark work done if any of them fail or if generated files are out of date.
+Run `task check` while iterating and `task validate` once before handoff or merge. Commit any generated changes and resolve validation failures before marking work done.
 
 ## 4. Repository layout
 
@@ -247,7 +249,7 @@ Yggdrasil's main promise is that it is safe to let agents work. **Never weaken t
 - Toolchain detection is tested with small fixture repos per ecosystem (manifests and lock files only). Tests that run a real toolchain (e.g. `uv sync`, `dotnet build`) skip themselves when that toolchain isn't installed; the Windows CI runner installs all of them.
 - Git host clients are tested with recorded HTTP fixtures (`httptest.Server`).
 - Every safety invariant in section 6 has at least one test that fails if it's broken.
-- Run Go tests with `-race` (`task test:race`). The race detector needs cgo, so it's the one place `CGO_ENABLED=1` is allowed; `task test` and every build stay `CGO_ENABLED=0`.
+- PR CI runs Go tests with `-race` (`task test:race`). Run it locally when investigating concurrency issues. The race detector needs cgo, so it's the one place `CGO_ENABLED=1` is allowed. `task test` and every build stay `CGO_ENABLED=0`.
 - Include Windows-specific cases: paths with spaces, long paths, drive letters, CRLF files, locked files during worktree removal, child processes killed when the job object closes.
 
 ## 9. Windows gotchas
