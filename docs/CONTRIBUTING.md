@@ -18,15 +18,11 @@ task --list       # all tasks
 
 ## Before you open a pull request
 
-Run these and make sure they all pass, with generated files up to date:
+Run `task check` while iterating. It checks Go formatting, Go lint and vet, frontend types, and Go functional core tests. For frontend behavior changes, run `task test:web` or pass the relevant test file to `pnpm -C web run test`.
 
-```sh
-task generate
-task lint
-task typecheck
-task test
-task test:web
-```
+Run `task validate` once before handoff or merge. It regenerates code before lint and type checks, then runs the frontend suite, the production build, and the full Go suite. Full lint includes ESLint. Commit any generated changes. Both commands stop at the first failure.
+
+PR CI runs the Go race and spike suites, Windows smoke and Playwright tests, license checks, and GoReleaser config validation. Run the relevant suite locally when working on it or diagnosing a failure.
 
 ## Rules that matter most
 

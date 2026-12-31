@@ -65,6 +65,31 @@ tasks:
       - go tool sqlc generate
       - go tool tygo generate
 
+  format:check:
+    desc: Check Go formatting without editing files
+    cmds:
+      # Leave the more expensive goimports pass to lint.
+      - golangci-lint fmt --no-config --enable gofmt --diff
+
+  check:
+    desc: Check Go formatting, Go lint, frontend types and core Go tests while iterating
+    cmds:
+      - task: format:check
+      - task: typecheck
+      - task: lint:go
+      - CGO_ENABLED=0 go test ./internal/core/...
+
+  validate:
+    desc: Run full local validation before handoff
+    cmds:
+      - task: format:check
+      - task: generate
+      - task: typecheck
+      - task: lint
+      - task: test:web
+      - task: build
+      - task: test
+
   test:
     desc: Go tests, CGO_ENABLED=0 (root module and fixtures/demo-gen)
     cmds:
@@ -94,9 +119,14 @@ tasks:
   lint:
     desc: golangci-lint and ESLint
     cmds:
-      - golangci-lint run
+      - task: lint:go
       - task: web
         vars: { SCRIPT: lint }
+
+  lint:go:
+    internal: true
+    cmds:
+      - golangci-lint run
 
   typecheck:
     desc: Type check the frontend
